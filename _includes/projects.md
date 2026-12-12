@@ -1,9 +1,15 @@
+<div class="project" markdown="1">
+<div class="thumb"><img src="{{ '/assets/images/latent_actions.png' | relative_url }}" alt="Learning compact latent actions for dexterous manipulation"></div>
+<div markdown="1">
 ### Learning Compact Latent Actions for Dexterous Manipulation
+
 *Natasha Yang, Kirill Utyashev, Owen Sun, Chang Liu*
 
 *CSC2626 project · 2026*
 
 - We investigate whether low-dimensional latent action spaces learned from demonstrations using autoencoders improve the sample efficiency of online reinforcement learning for dexterous hand manipulation.
+</div>
+</div>
 
 <div class="project" markdown="1">
 <div class="thumb"><img src="{{ '/assets/images/difflm.png' | relative_url }}" alt="Diffusion language model for guided molecular generation"></div>
