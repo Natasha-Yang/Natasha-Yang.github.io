@@ -238,21 +238,6 @@ section[id] { scroll-margin-top: 2rem; }
 .entries h3 + p { margin: 0 0 .1rem; }
 .entries h3 + p + p { margin: 0 0 .6rem; }
 
-.links { margin: .1rem 0 .9rem; }
-.links p { margin: 0; }
-.btn {
-  display: inline-block;
-  padding: .15rem .85rem;
-  font-size: .85rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-}
-.btn:hover { background: var(--accent); color: var(--bg); }
 .entries h3 a {
   color: inherit;
   text-decoration-color: var(--accent);
