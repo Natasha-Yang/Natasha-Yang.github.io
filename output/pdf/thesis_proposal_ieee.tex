@@ -1,0 +1,175 @@
+\documentclass[11pt,conference,onecolumn]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{etoolbox}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\patchcmd{\section}{\centering}{\raggedright}{}{%
+  \PackageError{thesis-proposal}{Could not left-align IEEEtran section headings}{}%
+}
+
+\hypersetup{
+  pdftitle={Multimodal Adaptation of Generalist Robot Policies},
+  pdfauthor={Natasha Yang}
+}
+
+\begin{document}
+
+\title{\LARGE Multimodal Adaptation of Generalist Robot Policies}
+
+\author{\IEEEauthorblockN{Natasha Yang}
+\IEEEauthorblockA{University of Toronto\\
+\href{mailto:nxy.yang@mail.utoronto.ca}{nxy.yang@mail.utoronto.ca}}}
+
+\maketitle
+
+\begingroup
+\linespread{1.11}\selectfont
+\setlength{\parskip}{5pt}
+
+% \section{Introduction}
+
+Generalist robot policies hold the potential to operate in unseen homes, perform diverse
+assembly tasks, and assist in healthcare without requiring a separate policy for every task or
+environment. Recent advances in vision-language-action (VLA) models have brought this goal
+closer by leveraging large-scale visual and language pretraining to learn generalizable
+manipulation behaviours~\cite{octo,pi0,pi05,pi06,molmoact,pi07,molmoact2}. However, vision alone
+is insufficient in many applications, such as handling biological tissues, surface finishing,
+and precision assembly~\cite{tactile-diffusion,multisensory-continual}. Additional sensing
+modalities, such as force, tactile, and depth, can provide useful feedback and reveal hidden
+interaction dynamics that vision fails to capture.
+
+My goal is to integrate sensory modalities other than images into generalist VLA models while
+preserving their open-world generalization. The challenge is that sensory modalities other than
+images (e.g., force and tactile data) are often task- and hardware-specific, making them
+difficult to incorporate into pretraining. Existing
+approaches~\cite{multisensory-continual,adaworldpolicy,dream-tac,tactile-wam,hitac-wam,feelworld,forcevla}
+demonstrate the benefits of specialized sensing; however, methods trained from scratch tend to
+be less robust than pretrained generalists, while adaptation methods tend to focus on narrow
+sets of tasks and still require substantial multimodal demonstrations.
+
+% \section{Inference-Time Steering}
+
+A promising alternative is inference-time steering, which adapts a frozen policy by modifying
+its action generation process. Recent approaches like DSRL~\cite{dsrl}, QPILOTS~\cite{qpilots},
+and FlowDAgger~\cite{flowdagger} learn guidance mechanisms through reinforcement learning (RL)
+or human corrections. A limited number of works have explored multimodal
+steering~\cite{touchguide,vision-touch,proxy-steering}. These methods suggest that specialized
+sensory feedback can guide pretrained policies without directly modifying their parameters.
+However, efficiently learning such guidance from limited experience and preserving generalist
+capabilities remain important challenges.
+
+% \section{Research Objectives}
+
+% \subsection{Preserving Generalization}
+
+Building on multimodal steering, my first objective is to develop an adaptation method that
+enables generalist policies to incorporate new sensory modalities while retaining their
+pretrained \textbf{visual and semantic robustness}. I will investigate methods including
+flow-based steering, residual RL, and lightweight adapters. I hypothesize that inference-time
+adaptation can preserve generalist capabilities more effectively than policy fine-tuning by
+keeping the base policy frozen. I will evaluate this hypothesis by comparing task success and
+generalization across familiar and unseen environments.
+
+% \subsection{Reducing Interaction Data}
+
+My second objective is to \textbf{reduce the amount of interaction data} required to acquire new
+sensory capabilities. I will investigate meta-RL and test-time training (TTT) to leverage
+knowledge acquired from previous tasks and enable rapid adaptation to new sensory feedback. I
+hypothesize that reusing prior adaptation experience will reduce the number of interactions
+required to learn effective sensory guidance. In particular, my goal is to adapt policies using
+less than one hour of autonomous robot experience, while maintaining competitive task
+performance against methods trained with substantially more data.
+
+% \section{Expected Contribution}
+
+I anticipate that this research will provide a practical framework for extending generalist
+robot policies with specialized sensory capabilities. Ultimately, this work aims to bring
+generalist robots closer to reliable deployment in contact-rich and precision-sensitive
+environments.
+
+\endgroup
+\clearpage
+\renewcommand{\IEEEbibitemsep}{4pt plus 0.5pt}
+\begin{thebibliography}{99}
+
+\bibitem{octo}
+Octo Model Team \emph{et al.}, ``Octo: An Open-Source Generalist Robot Policy,'' 2024.
+
+\bibitem{pi0}
+Black \emph{et al.}, ``$\pi$0: A Vision-Language-Action Flow Model for General Robot Control,''
+2024.
+
+\bibitem{pi05}
+Physical Intelligence \emph{et al.}, ``$\pi$0.5: a Vision-Language-Action Model with Open-World
+Generalization,'' 2025.
+
+\bibitem{pi06}
+Physical Intelligence \emph{et al.}, ``$\pi$0.6*: a VLA that Learns from Experience,'' 2025.
+
+\bibitem{molmoact}
+Lee \emph{et al.}, ``MolmoAct: Action Reasoning Models that can Reason in Space,'' 2025.
+
+\bibitem{pi07}
+Physical Intelligence \emph{et al.}, ``$\pi$0.7: a Steerable Generalist Robotic Foundation Model
+with Emergent Capabilities,'' 2026.
+
+\bibitem{molmoact2}
+Fang \emph{et al.}, ``MolmoAct2: Action Reasoning Models for Real-world Deployment,'' 2026.
+
+\bibitem{tactile-diffusion}
+Helmut, ``Tactile-Conditioned Diffusion Policy for Force-Aware Robotic Manipulation,'' 2025.
+
+\bibitem{multisensory-continual}
+Clark \emph{et al.}, ``Multisensory Continual Learning: Adapting Pretrained Visuomotor Policies
+to Force,'' 2026.
+
+\bibitem{adaworldpolicy}
+Yuan \emph{et al.}, ``AdaWorldPolicy: World-Model-Driven Diffusion Policy with Online Adaptive
+Learning for Robotic Manipulation,'' 2026.
+
+\bibitem{dream-tac}
+Lou \emph{et al.}, ``Dream-Tac: A Unified Tactile World Action Model for Contact-Rich Robot
+Manipulation,'' 2026.
+
+\bibitem{tactile-wam}
+Wu \emph{et al.}, ``Tactile-WAM: Touch-Aware World Action Model with Tactile Asymmetric
+Attention,'' 2026.
+
+\bibitem{hitac-wam}
+Xue \emph{et al.}, ``HiTac-WAM: A Hierarchical Tactile World Action Model for Contact-Rich Robot
+Manipulation,'' 2026.
+
+\bibitem{feelworld}
+Ma \emph{et al.}, ``FeelWorld: Visuo-Tactile World Model for Hierarchical Contact Prediction and
+Planning,'' 2026.
+
+\bibitem{forcevla}
+Yu \emph{et al.}, ``ForceVLA: Enhancing VLA Models with a Force-aware MoE for Contact-rich
+Manipulation,'' 2025.
+
+\bibitem{dsrl}
+Wagenmaker \emph{et al.}, ``Steering Your Diffusion Policy with Latent Space Reinforcement
+Learning,'' 2025.
+
+\bibitem{qpilots}
+Ruan \emph{et al.}, ``QPILOTS: Efficient Test-Time Q-Steering for Flow Policies,'' 2026.
+
+\bibitem{flowdagger}
+Murray \emph{et al.}, ``FlowDAgger: Human-in-the-Loop Adaptation of Generative Robot Policies in
+Latent Space,'' 2026.
+
+\bibitem{touchguide}
+Zhang \emph{et al.}, ``TouchGuide: Inference-Time Steering of Visuomotor Policies via Touch
+Guidance,'' 2026.
+
+\bibitem{vision-touch}
+Wu \emph{et al.}, ``Inference-time Policy Steering via Vision and Touch,'' 2026.
+
+\bibitem{proxy-steering}
+Ning \emph{et al.}, ``Proxy Policy Steering,'' 2026.
+
+\end{thebibliography}
+
+\end{document}

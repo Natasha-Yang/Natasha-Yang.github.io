@@ -1,4 +1,4 @@
-### Multimodal Steering of Pretrained Generative Robot Policies
+### [Multimodal Steering of Pretrained Generative Robot Policies]({{ '/output/pdf/thesis_proposal_ieee.pdf' | relative_url }})
 *Ongoing*
 
 - We investigate adapting pretrained generative robot policies to new sensing modalities while preserving visual and semantic robustness.
